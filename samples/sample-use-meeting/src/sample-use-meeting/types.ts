@@ -1,6 +1,10 @@
+import { Meeting } from 'bigbluebutton-html-plugin-sdk';
+
 interface SampleUseMeetingPluginProps {
     pluginName: string,
     pluginUuid: string,
 }
 
-export { SampleUseMeetingPluginProps };
+type MeetingInfoProps = Pick<Meeting, 'roomMode' | 'roomConfig'>;
+
+export { SampleUseMeetingPluginProps, MeetingInfoProps };
