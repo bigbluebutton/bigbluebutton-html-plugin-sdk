@@ -1,5 +1,6 @@
 import { DeepPartial } from '../../../../data-consumption/factory/types';
 import { GraphqlResponseWrapper } from '../../../../core';
+import { RoomConfig } from '../from-core/types';
 
 export interface LockSettings {
   disableCam: boolean;
@@ -147,6 +148,9 @@ export interface MeetingData {
   endWhenNoModeratorDelayInMinutes: number;
   loginUrl: string | null;
   groups: Array<groups>;
+  // See Meeting (useMeeting) for both.
+  roomMode?: string;
+  roomConfig?: RoomConfig | null;
 }
 
 export type UseMeetingDataFunction = (
