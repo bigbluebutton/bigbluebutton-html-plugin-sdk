@@ -39,6 +39,22 @@ test.describe.parallel('Your Plugin Tests', () => {
 });
 ```
 
+### 3. Changing how the moderator joins (`initOptions`)
+
+`createSampleTest` takes optional `initOptions`, passed on to the moderator's page. A `createParameter` there is added to the plugin's manifest and the media bridge parameters. For example, a sample that needs the pre-flight with the room modes panel joins with its `userdata-` parameters, and skips the post-join steps (the layout wait and the audio modal), which come only after the moderator starts the room:
+
+```typescript
+const { test, setPluginUrl, getPluginUrl } = createSampleTest({
+  envVarName: 'YOUR_PLUGIN_URL_ENV_VAR',
+  getPluginUrl: () => process.env.YOUR_PLUGIN_URL_ENV_VAR,
+  initOptions: {
+    joinParameter: 'userdata-bbb_pre_flight=true&userdata-bbb_pre_flight_room_modes=true',
+    shouldCheckAllInitialSteps: false,
+    shouldCloseAudioModal: false,
+  },
+});
+```
+
 ## Environment Variable Handling
 
 The utilities support two ways to provide plugin URLs:

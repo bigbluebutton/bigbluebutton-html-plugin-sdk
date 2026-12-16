@@ -2,7 +2,9 @@
 
 ## What is it?
 
-The UseMeetingPlugin is a sample to properly demonstrate useMeeting hook. It logs the meeting information in the console.
+The UseMeetingPlugin is a sample to properly demonstrate useMeeting hook. It logs the meeting information in the console, and shows the room mode (`roomMode`) and the room features (`roomConfig`) in a floating window, updated whenever a moderator applies or changes the mode.
+
+Its tests (`tests/test.spec.ts`) need BigBlueButton 4.1 or later, with the pre-flight's room modes: the moderator applies a mode in the pre-flight and changes it from the "Room modes" tab of the settings. On an older server they are skipped.
 
 See the **Usage** section of the main README to see how to build and run plugins.
 ## Building the Plugin
