@@ -516,7 +516,7 @@ return null;
 - `useCustomSubscription` hook: with this hook, the developer can query pretty much anything graphql can provide. Note: Make sure that, on BBB version change, the custom subscriptions you make will work as expected.
 - `usePluginSettings` hook: it provides all the specific settings regarding the current plugin it's been loaded from.
 - `useTalkingIndicator` hook: it gives you information on the user-voice data, that is, who is talking or muted.
-- `useMeeting` hook: it gives you information on the current meeting that the user is on.
+- `useMeeting` hook: it gives you information on the current meeting that the user is on: `name`, `meetingId` and `loginUrl`. Since BigBlueButton 4.1 (SDK `1.0.0-beta.5`), it also gives the room mode (`roomMode`) and the room's features switched during the session (`roomConfig`), and updates when a moderator applies or changes the mode. See [Room mode and room features](#room-mode-and-room-features).
 
 So for these types of hooks, the return will follow the same structure:
 
@@ -610,6 +610,34 @@ So we have the `data`, which is different for each hook, that's why it's a gener
   }, [customData]);
 
 ```
+
+#### Room mode and room features
+
+`roomMode` is the id of the mode a moderator applied, such as `class` or `meeting`, and is empty while the room has none.
+
+`roomConfig` (type `RoomConfig`) has eight keys, `true` meaning allowed: `virtualBackgrounds`, `userReactions`, `reactions`, `raiseHand`, `polls`, `quizzes`, `breakoutRooms` and `allowStartStopRecording`. It can be missing while the meeting loads; after that it has all eight keys. It only takes away what the create allowed, so a feature is off when either of these holds:
+
+- it is in the meeting's `disabledFeatures`, set at create (read it with `useMeetingData`);
+- it is `false` in `roomConfig`.
+
+`allowStartStopRecording` is not a `disabledFeatures` value: the recording can be started and stopped only when the create allowed it and `roomConfig.allowStartStopRecording` is not `false`. `useMeetingData` gives `roomMode` and `roomConfig` too. On a server without room modes, both are missing.
+
+```typescript
+  const { data: meeting } = pluginApi.useMeeting();
+
+  useEffect(() => {
+    if (meeting?.roomMode === 'class') {
+      pluginLogger.info('The room is in the class mode');
+    }
+    if (meeting?.roomConfig?.polls === false) {
+      pluginLogger.info('Polls are turned off in this room');
+    }
+  }, [meeting?.roomMode, meeting?.roomConfig]);
+```
+
+In a breakout room, a plugin gets the breakout room's values: its `roomMode` is empty and its `roomConfig` starts with everything allowed. What the parent room turned off during the session comes in the breakout room's `disabledFeatures`, and starting and stopping the recording in its recording policy.
+
+Plugins load only after the user joins. A plugin that depends on a room mode reads `roomMode` when it loads and again whenever it changes. `roomMode` does not say who applied the mode or when, so a plugin cannot tell a mode applied a moment ago from one set before the user joined. Anything that opens a popup, such as an OAuth window, has to start from a click: show your own modal and let the moderator click there, because browsers block `window.open` called from an effect.
 
 ### Realtime Data Creation
 
