@@ -510,7 +510,7 @@ return null;
 
 - `useCurrentPresentation` hook: provides information regarding the current presentation;
 - `useLoadedUserList` hook: provides information regarding the loaded user list (displayed in the screen);
-- `useCurrentUser` hook: provides information regarding the current user;
+- `useCurrentUser` hook: provides information regarding the current user: the same fields as `useUsersBasicInfo`, plus `locked`, `raiseHand`, `reactionEmoji` and `cameras`;
 - `useUsersBasicInfo` hook: provides information regarding all users (only crucial information: userId, name and role);
 - `useLoadedChatMessages` hook: provides information regarding the loaded chat messages;
 - `useCustomSubscription` hook: with this hook, the developer can query pretty much anything graphql can provide. Note: Make sure that, on BBB version change, the custom subscriptions you make will work as expected.
